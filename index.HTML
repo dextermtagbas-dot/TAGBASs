@@ -1,0 +1,158 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Responsive Profile Page</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: Arial, sans-serif;
+}
+
+body{
+    background:#f4f6f9;
+}
+
+.container{
+    max-width:1000px;
+    margin:40px auto;
+    background:#fff;
+    border-radius:10px;
+    box-shadow:0 4px 10px rgba(0,0,0,0.1);
+    overflow:hidden;
+}
+
+.header{
+    background:#0077ff;
+    color:#fff;
+    text-align:center;
+    padding:30px;
+}
+
+.header img{
+    width:130px;
+    height:130px;
+    border-radius:50%;
+    border:4px solid #fff;
+    object-fit:cover;
+    margin-bottom:10px;
+}
+
+/* Upload Button */
+.upload{
+    margin-top:10px;
+}
+
+.profile{
+    display:flex;
+    padding:30px;
+    gap:20px;
+}
+
+.left{ flex:1; }
+.right{ flex:2; }
+
+h2{
+    margin-bottom:10px;
+    color:#333;
+}
+
+.info{
+    margin-bottom:15px;
+}
+
+.info span{
+    font-weight:bold;
+}
+
+.btn{
+    display:inline-block;
+    padding:10px 20px;
+    background:#0077ff;
+    color:#fff;
+    text-decoration:none;
+    border-radius:5px;
+}
+
+.btn:hover{
+    background:#005fd1;
+}
+
+/* Responsive */
+@media(max-width:768px){
+    .profile{
+        flex-direction:column;
+        text-align:center;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- HEADER -->
+    <div class="header">
+        <!-- Profile Image -->
+        <img id="profilePic" src="https://via.placeholder.com/150" alt="Profile Picture">
+
+        <h1>Dexter Tagbas</h1>
+        <p>Web Developer | Student</p>
+
+        <!-- Upload Image -->
+        <div class="upload">
+            <input type="file" accept="image/*" onchange="loadImage(event)">
+        </div>
+    </div>
+
+    <!-- PROFILE -->
+    <div class="profile">
+
+        <div class="left">
+            <h2>Contact</h2>
+            <div class="info"><span>Email:</span> dexter@email.com</div>
+            <div class="info"><span>Phone:</span> +63 912 345 6789</div>
+            <div class="info"><span>Location:</span> Philippines</div>
+            <br>
+            <a href="#" class="btn">Follow</a>
+        </div>
+
+        <div class="right">
+            <h2>About Me</h2>
+            <p>
+                Hello! I am a passionate web developer and student who loves creating
+                responsive and modern web applications. I enjoy learning new technologies
+                and improving my programming skills.
+            </p>
+
+            <br>
+
+            <h2>Skills</h2>
+            <p>HTML, CSS, JavaScript, Python, Responsive Design</p>
+
+            <br>
+
+            <h2>Projects</h2>
+            <p>Library Management System, E-Barangay Bulletin System, Web Portfolio</p>
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+function loadImage(event){
+    const image = document.getElementById("profilePic");
+    image.src = URL.createObjectURL(event.target.files[0]);
+}
+</script>
+
+</body>
+</html>
+```
